@@ -1,0 +1,53 @@
+<!-- dashboard_empleado.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Panel del Empleado</h2>
+
+<a class="btn btn-primary mb-3" href="{{ url_for('mi_cuadrilla') }}">
+  Ver mi cuadrilla y jefe
+</a>
+
+<p>Estas son tus actividades asignadas:</p>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Colonia</th>
+      <th>Fecha</th>
+      <th>Estado</th>
+      <th>Evidencias</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for actividad in actividades %}
+    <tr>
+      <td>{{ actividad['actividad'].id }}</td>
+      <td>{{ actividad['actividad'].nombre }}</td>
+      <td>{{ actividad['actividad'].colonia }}</td>
+      <td>{{ actividad['actividad'].fecha.strftime('%d/%m/%Y %H:%M') if actividad['actividad'].fecha else 'Sin fecha' }}</td>
+      <td>{{ actividad['actividad'].estado }}</td>
+      <td>{{ actividad['evid_count'] }}</td>
+      <td>
+        <form action="{{ url_for('actualizar_estado', id_actividad=actividad['actividad'].id) }}" method="POST" style="display:inline-block;">
+          <select name="estado" class="form-select form-select-sm mb-1">
+            <option value="Pendiente" {% if actividad['actividad'].estado == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+            <option value="En Proceso" {% if actividad['actividad'].estado == 'En Proceso' %}selected{% endif %}>En Proceso</option>
+            <option value="Completada" {% if actividad['actividad'].estado == 'Completada' %}selected{% endif %}>Completada</option>
+          </select>
+          <button type="submit" class="btn btn-success btn-sm">Actualizar</button>
+        </form>
+        <a href="{{ url_for('ver_evidencias', actividad_id=actividad['actividad'].id) }}" class="btn btn-info btn-sm mt-1">Ver Evidencias</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="7" class="text-center">No tienes actividades asignadas.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

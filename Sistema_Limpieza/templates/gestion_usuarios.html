@@ -1,0 +1,47 @@
+<!-- gestion_usuarios.html -->
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Gestión de Usuarios</h2>
+<a href="{{ url_for('crear_usuario') }}" class="btn btn-success mb-3">Nuevo Usuario</a>
+
+<table class="table table-hover">
+  <thead class="table-success">
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Correo</th>
+      <th>Rol</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in usuarios %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.nombre }}</td>
+      <td>{{ u.correo }}</td>
+      <td>{{ u.rol }}</td>
+
+      <td>
+        <a href="{{ url_for('editar_usuario', id=u.id) }}" class="btn btn-warning btn-sm">Editar</a>
+
+        <!-- Eliminar -->
+        <form action="{{ url_for('eliminar_usuario', id=u.id) }}" method="post" style="display:inline;">
+          <button class="btn btn-danger btn-sm" onclick="return confirm('Eliminar?')">Eliminar</button>
+        </form>
+
+        <!-- Convertir en jefe -->
+        {% if u.rol != 'JefeCuadrilla' %}
+        <form action="{{ url_for('hacer_jefe', usuario_id=u.id) }}" method="post" style="display:inline;">
+          <button class="btn btn-info btn-sm">Hacer Jefe</button>
+        </form>
+        {% endif %}
+      </td>
+
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

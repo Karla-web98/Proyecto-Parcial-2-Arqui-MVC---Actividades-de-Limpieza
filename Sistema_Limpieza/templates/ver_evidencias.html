@@ -1,0 +1,44 @@
+<!-- ver_evidencias.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Evidencias - {{ actividad.nombre }}</h2>
+
+<p>
+  <strong>Colonia:</strong> {{ actividad.colonia }} |
+  <strong>Fecha:</strong> {{ actividad.fecha.strftime('%d/%m/%Y %H:%M') if actividad.fecha else 'Sin fecha' }}
+</p>
+
+<!-- Formulario para subir (solo empleados lo verán) -->
+{% if session.get('rol') == 'Empleado' %}
+<form action="{{ url_for('subir_evidencias', actividad_id=actividad.id) }}" method="post" enctype="multipart/form-data">
+  <div class="mb-2">
+    <label for="evidencias" class="form-label">Seleccionar imágenes (varias):</label>
+    <input type="file" name="evidencias" id="evidencias" accept="image/*" multiple class="form-control">
+  </div>
+  <button class="btn btn-success">Subir evidencias</button>
+</form>
+<hr>
+{% endif %}
+
+<h4>Imágenes subidas</h4>
+{% if evidencias %}
+  <div class="row">
+    {% for e in evidencias %}
+      <div class="col-md-3 mb-3">
+        <div class="card">
+          <a href="{{ url_for('static', filename=e.ruta_imagen) }}" target="_blank">
+            <img src="{{ url_for('static', filename=e.ruta_imagen) }}" class="card-img-top" style="height:180px; object-fit:cover;">
+          </a>
+          <div class="card-body p-2">
+            <small class="text-muted">Subida: {{ e.fecha.strftime('%d/%m/%Y %H:%M') }}</small>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">Aún no hay evidencias.</p>
+{% endif %}
+
+<a href="{{ url_for('dashboard_empleado') }}" class="btn btn-secondary mt-3">Volver</a>
+{% endblock %}

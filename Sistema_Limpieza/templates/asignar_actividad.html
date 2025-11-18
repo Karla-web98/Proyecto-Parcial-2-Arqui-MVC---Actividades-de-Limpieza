@@ -1,0 +1,24 @@
+<!-- asignar_actividad.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Asignar Nueva Actividad</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label for="nombre" class="form-label">Nombre de la actividad</label>
+    <input type="text" class="form-control" id="nombre" name="nombre">
+  </div>
+  <div class="mb-3">
+    <label for="colonia" class="form-label">Colonia</label>
+    <input type="text" class="form-control" id="colonia" name="colonia">
+  </div>
+  <div class="mb-3">
+    <label for="cuadrilla_id" class="form-label">Seleccionar Cuadrilla</label>
+    <select class="form-select" id="cuadrilla_id" name="cuadrilla_id">
+      {% for c in cuadrillas %}
+      <option value="{{ c.id }}">{{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-success">Asignar Actividad</button>
+</form>
+{% endblock %}

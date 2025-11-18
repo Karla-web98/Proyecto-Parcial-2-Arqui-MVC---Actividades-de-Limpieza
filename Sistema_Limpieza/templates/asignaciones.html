@@ -1,0 +1,46 @@
+<!-- asignaciones.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Asignaciones</h2>
+
+<table class="table table-bordered">
+  <thead class="table-success">
+    <tr>
+      <th>Actividad</th>
+      <th>Cuadrilla</th>
+      <th>Colonia</th>
+      <th>Fecha</th>
+      <th>Estado</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for a in asignaciones %}
+    <tr>
+      <td>{{ a.actividad }}</td>
+
+      <td>
+        {% if a.cuadrilla %}
+          {{ a.cuadrilla }}
+        {% else %}
+          Sin cuadrilla
+        {% endif %}
+      </td>
+
+      <td>{{ a.colonia }}</td>
+
+      <td>
+        {% if a.fecha %}
+          {{ a.fecha.strftime('%d/%m/%Y %H:%M') }}
+        {% else %}
+          Sin fecha
+        {% endif %}
+      </td>
+
+      <td>{{ a.estado }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

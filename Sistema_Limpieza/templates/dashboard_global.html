@@ -1,0 +1,39 @@
+<!-- dashboard_global.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard Global</h2>
+<div class="row">
+  <div class="col-md-3">
+    <div class="card text-white bg-primary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Usuarios</h5>
+        <p class="card-text">{{ total_usuarios }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-success mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Cuadrillas</h5>
+        <p class="card-text">{{ total_cuadrillas }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-warning mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Actividades</h5>
+        <p class="card-text">{{ total_actividades }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-danger mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Colonias</h5>
+        <p class="card-text">{{ total_colonias }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

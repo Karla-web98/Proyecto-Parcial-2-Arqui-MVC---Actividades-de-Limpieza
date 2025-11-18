@@ -1,0 +1,51 @@
+<!-- gestion_cuadrillas.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Gestión de Cuadrillas</h2>
+
+<a href="{{ url_for('crear_cuadrilla') }}" class="btn btn-success mb-3">Nueva Cuadrilla</a>
+
+<table class="table table-hover">
+  <thead class="table-success">
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Jefe</th>
+      <th>Miembros</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for cuadrilla in cuadrillas %}
+    <tr>
+      <td>{{ cuadrilla.id }}</td>
+      <td>{{ cuadrilla.nombre }}</td>
+
+      <td>
+        {{ cuadrilla.jefe.usuario.nombre if cuadrilla.jefe and cuadrilla.jefe.usuario else 'Sin jefe' }}
+      </td>
+
+      <td>{{ cuadrilla.empleados|length }}</td>
+
+      <td>
+        <a href="{{ url_for('editar_cuadrilla', id=cuadrilla.id) }}" class="btn btn-sm btn-warning">Editar</a>
+
+        <form action="{{ url_for('eliminar_cuadrilla', id=cuadrilla.id) }}" method="post" style="display:inline;">
+          <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Eliminar cuadrilla?')">Eliminar</button>
+        </form>
+
+        <a href="{{ url_for('asignar_empleados', cuadrilla_id=cuadrilla.id) }}" class="btn btn-sm btn-primary">Asignar Empleados</a>
+
+        <!-- Botón directo para asignar jefe (lleva a editar_cuadrilla) -->
+        <a href="{{ url_for('editar_cuadrilla', id=cuadrilla.id) }}" class="btn btn-sm btn-info">
+          Asignar/Editar Jefe
+        </a>
+
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

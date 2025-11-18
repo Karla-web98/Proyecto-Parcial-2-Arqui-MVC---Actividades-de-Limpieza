@@ -1,0 +1,46 @@
+<!-- editar_cuadrilla.html -->
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Editar Cuadrilla</h2>
+
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Nombre de la Cuadrilla</label>
+    <input type="text" name="nombre" class="form-control" value="{{ cuadrilla.nombre }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Colonia</label>
+    <select name="colonia_id" class="form-select">
+      <option value="">-- Selecciona colonia --</option>
+      {% for c in colonias %}
+      <option value="{{ c.id }}" {% if cuadrilla.colonia_id == c.id %}selected{% endif %}>
+        {{ c.nombre }}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Crear nueva colonia</label>
+    <input type="text" name="nueva_colonia" class="form-control" placeholder="Escribe nombre de nueva colonia">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Jefe de Cuadrilla</label>
+    <select name="jefe_id" class="form-select">
+      <option value="">Sin jefe</option>
+      {% for usuario, jefe in jefes %}
+      <option value="{{ jefe.id }}" {% if cuadrilla.jefe_id == jefe.id %}selected{% endif %}>
+        {{ usuario.nombre }}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button class="btn btn-success">Actualizar</button>
+  <a href="{{ url_for('gestion_cuadrillas') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+
+{% endblock %}

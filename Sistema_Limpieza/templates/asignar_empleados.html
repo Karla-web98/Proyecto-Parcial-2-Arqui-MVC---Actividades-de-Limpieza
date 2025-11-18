@@ -1,0 +1,27 @@
+<!-- Asignar_empleados.html -->
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Asignar empleados a: {{ cuadrilla.nombre }}</h2>
+
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Empleados disponibles</label>
+    <div>
+      {% for u in empleados_usuarios %}
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="{{ u.id }}" id="emp{{ u.id }}" name="empleados"
+               {% if u.id in asignados_ids %}checked{% endif %}>
+        <label class="form-check-label" for="emp{{ u.id }}">
+          {{ u.nombre }} ({{ u.correo }})
+        </label>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <button class="btn btn-success" type="submit">Guardar asignaciones</button>
+  <a class="btn btn-secondary" href="{{ url_for('gestion_cuadrillas') }}">Cancelar</a>
+</form>
+
+{% endblock %}

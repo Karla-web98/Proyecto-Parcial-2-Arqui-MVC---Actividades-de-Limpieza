@@ -1,0 +1,31 @@
+<!-- editar_usuario.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2>Editar Usuario</h2>
+
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input type="text" name="nombre" class="form-control" value="{{ usuario.nombre }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Correo</label>
+    <input type="email" name="correo" class="form-control" value="{{ usuario.correo }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Rol</label>
+    <select name="rol" class="form-select" required>
+      <option value="Empleado" {% if usuario.rol == 'Empleado' %}selected{% endif %}>Empleado</option>
+      <option value="JefeCuadrilla" {% if usuario.rol == 'JefeCuadrilla' %}selected{% endif %}>Jefe de Cuadrilla</option>
+      <option value="Admin" {% if usuario.rol == 'Admin' %}selected{% endif %}>Administrador</option>
+      <option value="SuperAdmin" {% if usuario.rol == 'SuperAdmin' %}selected{% endif %}>Super Administrador</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-success">Actualizar Usuario</button>
+  <a href="{{ url_for('gestion_usuarios') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+
+{% endblock %}
